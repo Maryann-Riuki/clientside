@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Journey | Education</title>
+    <style>
+        :root {
+            --edu-blue: #2563eb;
+            --edu-dark: #1e293b;
+            --accent-cyan: #06b6d4;
+            --bg-white: #ffffff;
+            --text-slate: #334155;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            background-color: #f8fafc; 
+            color: var(--text-slate);
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 20px 10%; background: white;
+            display: flex; justify-content: space-between;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-links { list-style: none; display: flex; gap: 30px; margin: 0; }
+        .nav-links a { text-decoration: none; color: var(--edu-dark); font-weight: 600; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--edu-dark) 0%, var(--edu-blue) 100%);
+            color: white; padding: 100px 10% 60px; text-align: center;
+        }
+        h1 { font-size: 3rem; margin: 0; }
+        .mindset-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px; border-radius: 12px;
+            max-width: 800px; margin: 30px auto;
+            border: 1px dashed var(--accent-cyan);
+        }
+
+        /* Sections */
+        section { padding: 80px 10%; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h2 { font-size: 2rem; color: var(--edu-dark); border-bottom: 3px solid var(--accent-cyan); display: inline-block; margin-bottom: 30px; }
+
+        /* Experience Grid */
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .edu-card {
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s; position: relative;
+        }
+        .edu-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        
+        .tag {
+            background: var(--accent-cyan); color: white;
+            padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;
+            font-weight: bold; position: absolute; top: 20px; right: 20px;
+        }
+
+        /* Achievement List */
+        .achievement-list { list-style: none; padding: 0; }
+        .achievement-list li { 
+            padding: 15px; background: #f1f5f9; margin-bottom: 10px;
+            border-radius: 8px; border-left: 5px solid var(--edu-blue);
+        }
+
+        /* CTA */
+        .cta-section { 
+            text-align: center; background: var(--edu-dark); color: white;
+            padding: 80px 10%; margin-top: 50px;
+        }
+        .btn {
+            background: var(--accent-cyan); color: white;
+            padding: 15px 40px; border-radius: 30px;
+            text-decoration: none; font-weight: bold; display: inline-block;
+            margin-top: 25px; transition: 0.3s;
+        }
+        .btn:hover { letter-spacing: 1px; background: white; color: var(--edu-dark); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><strong>JOURNEY</strong></div>
+        <ul class="nav-links">
+            <li><a href="#academic">Academic</a></li>
+            <li><a href="#current">Current Studies</a></li>
+            <li><a href="#realizations">Mindset</a></li>
+        </ul>
+    </nav>
+
+    <header id="academic">
+        <h1>Academic Journey</h1>
+        <div class="mindset-box">
+            "While grades mattered, I quickly realized that developing real skills was far more valuable than scores alone."
+        </div>
+        <p style="max-width: 700px; margin: 0 auto; opacity: 0.9;">
+            From my early school days, I’ve been driven by curiosity and a love for learning—embracing challenges and applying knowledge beyond the classroom.
+        </p>
+    </header>
+
+    <section id="current">
+        <div class="container">
+            <h2>Current Learning</h2>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <span class="tag">University</span>
+                    <h3>Kirinyaga University</h3>
+                    <p><strong>BSc. Software Engineering</strong></p>
+                    <p>Deepening coding skills and exploring the architecture of the web. I focus on skill-stacking for marketing and entrepreneurship.</p>
+                </div>
+                <div class="edu-card">
+                    <span class="tag">Engagement</span>
+                    <h3>Tech Community</h3>
+                    <ul class="achievement-list">
+                        <li>Computer Society of Kirinyaga University</li>
+                        <li>Hackathons & Coding Events</li>
+                        <li>Microsoft Garage Visit</li>
+                        <li>Tech Summits Member</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="extracurricular" style="background-color: white;">
+        <div class="container">
+            <h2>Extracurricular Achievements</h2>
+            <p>Beyond the screen, I challenge myself physically. Competitive swimming and participating in nationals have taught me the grit required to compete at high levels.</p>
+            <div style="opacity: 0.6; border: 2px dashed #ccc; padding: 40px; text-align: center; border-radius: 15px;">
+                [Image: Swimming Action Photo or Nationals Award Icon]
+            </div>
+        </div>
+    </section>
+
+    <section id="realizations">
+        <div class="container">
+            <h2>Realizations & Mindset</h2>
+            <div class="edu-card" style="border-left: 10px solid var(--accent-cyan);">
+                <h3>"Skills matter more than grades"</h3>
+                <p>Through my experiences leading hackathon teams and exploring emerging technologies like **Web3**, I’ve learned to focus on building capabilities that create real impact rather than just accumulating transcripts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to see the results?</h2>
+        <p>Explore my skills and talents to see how I turn academic knowledge into actionable solutions.</p>
+        <a href="skills.html" class="btn">Explore Skills & Talents</a>
+    </section>
+
+    <footer>
+        <p style="text-align: center; padding: 40px; font-size: 0.9rem;">
+            Kirinyaga University | Software Engineering | Skill-First Approach
+        </p>
+    </footer>
+
+</body>
+</html>

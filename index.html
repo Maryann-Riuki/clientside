@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>home page</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #020617;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+    }
+
+    nav h2 {
+      color: #38bdf8;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      color: #e5e7eb;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4rem 2rem;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      color: #38bdf8;
+    }
+
+    .hero-text p {
+      margin: 1rem 0;
+      max-width: 500px;
+    }
+
+    .hero-buttons button {
+      margin-right: 1rem;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      background: #38bdf8;
+      color: #020617;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .hero-buttons button:hover {
+      transform: scale(1.05);
+      background: #0ea5e9;
+    }
+
+    .hero-img img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #38bdf8;
+    }
+
+    /* INTEREST CARDS */
+    .section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: #020617;
+      padding: 2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 20px rgba(56,189,248,0.3);
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #020617;
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .close {
+      margin-top: 1rem;
+      background: #38bdf8;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+    }
+
+    /* LINKS SECTION */
+    .quick-links a {
+      display: inline-block;
+      margin: 0.5rem;
+      color: #38bdf8;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .quick-links a:hover {
+      border-color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #020617;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h2>Maryann's Portfolio</h2>
+    <ul>
+      <li><a href="childhood.html">Childhood</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="skills.html">Skills & Talents</a></li>
+      <li><a href="future.html">Future Aspirations</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Hi, I’m Maryann Kariuki</h1>
+      <p>
+        A 20-year-old Software Engineering student at Kirinyaga University,
+        passionate about technology, cybersecurity, and Web3.
+      </p>
+
+      <div class="hero-buttons">
+        <button onclick="openModal('missionModal')">My Mission</button>
+        <button onclick="openModal('journeyModal')">My Journey</button>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="image1.jpeg" alt="Maryann Kariuki">
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section class="section">
+    <h2>Core Interests & Passions</h2>
+
+    <div class="cards">
+      <div class="card" onclick="showAlert('Software Development')">Software Development</div>
+      <div class="card" onclick="showAlert('Cyber Security')">Cyber Security</div>
+      <div class="card" onclick="showAlert('Web3 & Blockchain')">Web3 & Blockchain</div>
+      <div class="card" onclick="showAlert('Roll Ball & Hiking')">Roll Ball & Hiking</div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="section quick-links">
+    <h2>Explore More</h2>
+    <a href="childhood.html">My Childhood</a>
+    <a href="education.html">My Education</a>
+    <a href="skills.html">Skills & Talents</a>
+    <a href="future.html">Future Aspirations</a>
+    <a href="contact.html">Contact Me</a>
+  </section>
+
+  <!-- MODALS -->
+  <div class="modal" id="missionModal">
+    <div class="modal-content">
+      <h3>My Mission</h3>
+      <p>
+        To build transparent on-chain solutions and monetize my technical skills
+        while creating real impact through technology.
+      </p>
+      <button class="close" onclick="closeModal('missionModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal" id="journeyModal">
+    <div class="modal-content">
+      <h3>My Journey</h3>
+      <p>
+        From software development to cybersecurity and now exploring Web3,
+        my journey is driven by curiosity, consistency, and growth.
+      </p>
+      <button class="close" onclick="closeModal('journeyModal')">Close</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Maryann Kariuki | Built with passion for tech</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function showAlert(text) {
+      alert("Interest: " + text);
+    }
+  </script>
+
+</body>
+</html>

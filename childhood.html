@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Journey | Early Years</title>
+    <style>
+        :root {
+            --primary: #111;
+            --accent: #d4af37; /* Gold to represent Head Girl & Presidential Awards */
+            --text-muted: #888;
+            --bg-light: #fdfdfd;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Playfair Display', serif; margin: 0; background: var(--bg-light); color: var(--primary); }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            padding: 20px 10%; display: flex; justify-content: space-between;
+            border-bottom: 1px solid #eee;
+        }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Sections */
+        section { padding: 120px 10%; max-width: 1200px; margin: 0 auto; }
+        .hero { height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        
+        h1 { font-size: 4rem; margin: 0; line-height: 1.1; }
+        h2 { font-size: 2.2rem; margin-top: 0; color: var(--accent); }
+
+        /* Story Grid */
+        .story-block { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin-bottom: 100px; }
+        .story-text { font-size: 1.1rem; line-height: 1.8; color: #333; }
+        
+        /* Reflection Box (Interactivity) */
+        .reflection-box {
+            background: var(--primary); color: white; padding: 40px;
+            border-radius: 5px; position: relative; cursor: pointer;
+            transition: 0.4s; overflow: hidden;
+        }
+        .reflection-box:hover { transform: scale(1.02); }
+        .reflection-box h3 { color: var(--accent); margin-top: 0; }
+
+        /* Leadership Timeline */
+        .timeline { border-left: 2px solid var(--accent); padding-left: 30px; margin-top: 20px; }
+        .timeline-item { position: relative; margin-bottom: 30px; }
+        .timeline-item::before { content: ''; position: absolute; left: -37px; top: 5px; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); }
+        .modal-content { background: white; margin: 10% auto; padding: 50px; width: 80%; max-width: 700px; position: relative; border-radius: 4px; }
+        .close { position: absolute; right: 20px; top: 10px; font-size: 30px; cursor: pointer; }
+
+        footer { text-align: center; padding: 60px; border-top: 1px solid #eee; font-size: 0.9rem; letter-spacing: 2px; }
+        
+        @media (max-width: 768px) { .story-block { grid-template-columns: 1fr; } h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><strong>MEMOIR</strong></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#formative">Formative</a></li>
+            <li><a href="#family">Family</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>My Early Years</h1>
+        <p style="color: var(--text-muted); font-style: italic; margin-top: 20px;">Born in Nairobi. Rooted in Family. Shaped by Experience.</p>
+        <div class="story-text" style="margin-top: 40px; max-width: 700px;">
+            Born in the vibrant city of Nairobi, my early life was defined by the deep roots of my family background. It was here that the first chapters of my story began, surrounded by the values and traditions that would later anchor me through major life changes.
+        </div>
+    </section>
+
+    <section id="formative">
+        <div class="story-block">
+            <div>
+                <h2>Formative Experiences</h2>
+                <div class="story-text">
+                    Moving to Mombasa was a turning point. It required adapting to a completely new school environment, navigating the social complexities of a coastal city, and the challenge of making new friends.
+                </div>
+            </div>
+            <div class="reflection-box" onclick="openModal('bullying')">
+                <h3>The Inner Resolve</h3>
+                <p>"Choosing to ‘feel big’ regardless of size became the foundation of boldness..."</p>
+                <small>(Click to read reflection)</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="family" style="background: #f9f9f9;">
+        <h2>Family & Life Lessons</h2>
+        <div class="story-block">
+            <div class="story-text">
+                My parents’ influence provided the moral compass for my youth. Navigating my father’s illness and eventual passing was a profound period of growth—one that taught me painful but vital lessons about the fragility of time and the unyielding importance of family.
+            </div>
+            <div class="story-text">
+                During this period, I learned that time is not just a measurement, but a gift. These lessons in resilience became the fuel for my later ambitions.
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership">
+        <h2>Leadership & Growth</h2>
+        <div class="story-block">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>Class 5</strong>
+                    <p>Class Monitor: My first taste of early responsibility.</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Class 6</strong>
+                    <p>Prefect: Stepping into a formal leadership role.</p>
+                </div>
+                <div class="timeline-item">
+                    <strong>Class 8</strong>
+                    <p>Head Girl: A defining moment of confidence and room-filling presence.</p>
+                </div>
+            </div>
+            <div>
+                <h3>Recognition & Service</h3>
+                <p class="story-text">
+                    Participation in the <strong>Presidential Awards</strong> during high school marked a dedicated period of discipline and service. This experience further strengthened my self-belief and ability to lead through action.
+                </p>
+                <p class="story-text">
+                    From my first pet, <strong>Duke</strong>, to the enduring friendships formed along the way, these personal moments provided the joy that balanced my drive for excellence.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        FROM NAIROBI TO MOMBASA | THE FOUNDATION OF BOLDNESS
+    </footer>
+
+    <script>
+        function openModal(topic) {
+            const modal = document.getElementById('infoModal');
+            const body = document.getElementById('modalBody');
+            
+            if(topic === 'bullying') {
+                body.innerHTML = `
+                    <h2>Boldness from Resilience</h2>
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        Being bullied for being small while also being one of the smart kids shaped a strong inner resolve. 
+                        Choosing to <strong>“feel big”</strong> regardless of size became the foundation of boldness, 
+                        confidence, and a presence that naturally filled rooms.
+                    </p>
+                `;
+            }
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('infoModal')) closeModal();
+        }
+    </script>
+</body>
+</html>

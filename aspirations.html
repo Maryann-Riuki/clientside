@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Aspirations | Vision & Legacy</title>
+    <style>
+        :root {
+            --deep-space: #050505;
+            --neon-blue: #00f2ff;
+            --blockchain-purple: #7000ff;
+            --text-main: #ffffff;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            margin: 0; 
+            background-color: var(--deep-space); 
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Hero / Career Goals */
+        header {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #050505 100%);
+        }
+
+        h1 { font-size: 4rem; margin-bottom: 10px; letter-spacing: -2px; }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--neon-blue), var(--blockchain-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scannable Grid */
+        section { padding: 100px 10%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+
+        .aspiration-card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 24px;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+        .aspiration-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        /* List Styling */
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 15px; display: flex; align-items: center; }
+        li::before { content: "→"; color: var(--neon-blue); margin-right: 10px; font-weight: bold; }
+
+        /* CTA Section */
+        .cta-box {
+            background: linear-gradient(135deg, var(--blockchain-purple), #4a00e0);
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .btn {
+            background: white;
+            color: black;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); background: var(--neon-blue); color: white; }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background: rgba(0,0,0,0.95);
+        }
+        .modal-content {
+            background: #0a0a0a; margin: 10% auto; padding: 50px;
+            width: 80%; max-width: 650px; border-radius: 20px;
+            border: 1px solid var(--neon-blue); text-align: center;
+        }
+
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <header id="career">
+        <h1>Building the <span class="gradient-text">Decentralized Future</span></h1>
+        <p style="font-size: 1.2rem; max-width: 700px; opacity: 0.8;">
+            I am focused on becoming a skilled smart contract developer, building expertise in blockchain and decentralized technologies. My commitment is to continuous learning through platforms like <strong>Cyfrin</strong> and <strong>PLP</strong>.
+        </p>
+    </header>
+
+    <section id="business">
+        <div class="grid">
+            <div class="aspiration-card" onclick="openModal('empire')">
+                <h2 class="gradient-text">Business Ambitions</h2>
+                <p>Developing AI-powered tools for webinar funnels designed for results. My goal is to own these scalable solutions and companies.</p>
+                <ul>
+                    <li>AI Funnel Integration</li>
+                    <li>High-impact life-changing programs</li>
+                    <li>Scalable Entrepreneurship</li>
+                </ul>
+            </div>
+
+            <div class="aspiration-card" onclick="openModal('impact')">
+                <h2 class="gradient-text">Impact & Legacy</h2>
+                <p>Achieving financial freedom to care for my family and community. I am committed to an entrepreneurial legacy defined by transparency.</p>
+                <ul>
+                    <li>Financial Independence</li>
+                    <li>Community Empowerment</li>
+                    <li>Transparent Leadership</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section style="text-align: center;">
+        <h2>The Synergy of Innovation</h2>
+        <div style="opacity: 0.6; font-style: italic;">
+            [Concept Illustration: Coding Interface × Smart Contract Dashboards × Marketing Funnel Graphics]
+        </div>
+    </section>
+
+    <section>
+        <div class="cta-box">
+            <h2>Ready to Build the Empire?</h2>
+            <p>Connect with me to collaborate and start building impactful solutions together.</p>
+            <a href="mailto:yourname@example.com" class="btn">Connect with Me</a>
+        </div>
+    </section>
+
+    <div id="aspModal" class="modal">
+        <div class="modal-content">
+            <span style="float:right; cursor:pointer; font-size:2rem;" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="text-align:center; padding: 40px; opacity: 0.4;">
+            Vision | Innovation | Impact
+        </p>
+    </footer>
+
+    <script>
+        function openModal(topic) {
+            const modal = document.getElementById('aspModal');
+            const body = document.getElementById('modalBody');
+            let content = "";
+
+            if(topic === 'empire') {
+                content = `<h2>The Empire Vision</h2>
+                           <p>I envision building a high-impact business empire that combines innovation, transparency, and meaningful solutions for communities and individuals.</p>`;
+            } else if(topic === 'impact') {
+                content = `<h2>The Legacy Vision</h2>
+                           <p>Helping others grow and succeed is at the core of my vision. I leverage technical skills to impact lives, ensuring that sustainable success flows back to the community.</p>`;
+            }
+
+            body.innerHTML = content;
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('aspModal').style.display = "none";
+        }
+
+        window.onclick = function(e) {
+            if(e.target == document.getElementById('aspModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
